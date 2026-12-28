@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnivora app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bevan&family=Oswald:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#131a13);--card:light-dark(#fff,#1d271d);--ink:light-dark(#433727,#f6e6d1);--soft:light-dark(#6f5f4c,#c9b799);--kraft:light-dark(#f2cba0,#3a2f22);--line:light-dark(#e8d3b8,#344234);--terra:#b65832;--accent:light-dark(#a34a27,#f0986f);--forest:#131a13;--head:Bevan,Georgia,serif;--lab:Oswald,"Arial Narrow",sans-serif;--body:Barlow,Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[lang=ar]{--head:"IBM Plex Sans Arabic",Tahoma,sans-serif;--lab:var(--head);--body:var(--head)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+[lang=ar] :is(h1,h2,h3){font-weight:700;line-height:1.3}
+h2{font-size:26px}h3{font-size:18px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--forest);color:#f2cba0;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;flex:none}
+header svg{height:46px;width:108px;display:block}
+header button,.ghost{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid currentColor;font-weight:600}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain}
+main>section{max-width:960px;margin:auto;padding:22px 16px 36px;display:grid;gap:18px}
+nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:4px}
+nav a{display:grid;justify-items:center;gap:1px;padding:8px 2px 5px;color:var(--soft);text-decoration:none;font-size:13px;position:relative}
+nav a[aria-current]{color:var(--accent);font-weight:700}
+nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav b{position:absolute;top:3px;inset-inline-start:54%;background:var(--terra);color:#fff;font-size:13px;line-height:19px;min-width:19px;padding:0 5px;border-radius:10px;text-align:center}
+.hero{position:relative;background:var(--forest);color:#fff;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:relative;max-width:960px;margin:auto;padding:26px 16px 0;min-height:min(500px,68vh);display:flex;flex-direction:column;align-items:start}
+.hero h1{font-size:clamp(38px,11vw,58px)}
+.hero p{max-width:32ch;margin-top:10px;font-size:18px}
+.pick{margin-top:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;padding-bottom:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 18px;border-radius:25px;background:var(--terra);color:#fff;font-weight:700;font-size:17px;text-decoration:none;text-align:center}
+.btn.k{background:#f2cba0;color:#433727}
+.btn[aria-disabled]{opacity:.5}
+.ghost{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+.soft{color:var(--soft)}.sm{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:start;display:flex;flex-direction:column}
+.p .pic{background:var(--kraft);display:block;padding:12px}.p .pic :is(svg,img){height:132px;width:100%;display:block;object-fit:contain}.pic img,.res>img,.item>img{filter:drop-shadow(0 5px 5px #43372755)}
+.p .t{padding:10px 12px 12px;display:grid;gap:3px;font-weight:600;line-height:1.25}
+.p small{font-size:14px;font-weight:400;color:var(--soft)}
+.row{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding:3px 16px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+input:not([type=checkbox]),select{width:100%;min-height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px}
+label.f{display:grid;gap:5px;font-weight:600}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}legend{font-weight:700;padding:0;margin-bottom:8px}
+.band{background:var(--kraft);border-radius:20px;padding:20px;display:grid;gap:12px}
+.dark{background:var(--forest);color:#fff;border:1px solid #344234}
+.res{grid-template-columns:110px 1fr;align-items:center}.res>:is(svg,img){height:150px;width:100%;object-fit:contain}
+.days{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:28px 5.6em 1fr;gap:10px;align-items:center;min-height:44px}
+.day.now{font-weight:700}
+.day input{width:24px;height:24px;accent-color:var(--terra)}
+.mix{height:26px;border-radius:8px;background:var(--line);overflow:hidden;display:block}
+.mix i{display:block;height:100%;background:var(--terra);color:#fff;font:700 14px/26px var(--body);padding-inline:8px;white-space:nowrap}
+.g{border-bottom:1px solid var(--line)}.g summary{padding:16px 0;cursor:pointer;list-style:none;display:grid;gap:4px}.g summary::-webkit-details-marker{display:none}
+.g>div{padding-bottom:20px;display:grid;gap:10px;max-width:66ch}
+ol,ul{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+.item{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.item>:is(svg,img){height:70px;width:58px;object-fit:contain}
+.q{display:flex;align-items:center;gap:4px}.q button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);font-size:22px;line-height:1}.q b{min-width:26px;text-align:center}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 var(--body);background:var(--card);border-radius:12px;padding:14px;margin:0}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92%;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog .pic{background:var(--kraft);padding:18px;position:relative}dialog .pic :is(svg,img){height:230px;width:100%;display:block;object-fit:contain}
+dialog .x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;background:var(--card);font-size:24px}
+dialog .in{padding:20px 16px 26px;display:grid;gap:16px}
+#toast{position:fixed;inset-inline:16px;bottom:88px;margin:auto;max-width:340px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;text-align:center;font-weight:600;z-index:9}
+#switch{scroll-margin-top:14px}
+[hidden]{display:none!important}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr;align-items:start}.pick{max-width:460px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="beasts" transform="translate(-10,192.05) scale(.1,-.1)" stroke="none"><path d="M2917 1902 c-32 -36 -47 -90 -47 -174 0 -72 -3 -88 -24 -119 -39 -57 -116 -64 -240 -24 -54 18 -99 25 -151 25 -41 0 -75 -2 -75 -5 0 -20 28 -56 50 -64 16 -5 88 -7 169 -4 91 4 141 2 141 -4 0 -13 -280 -26 -311 -14 -32 12 -51 35 -84 101 -34 69 -33 67 -49 45 -13 -18 -14 -18 -24 1 -11 18 -11 18 -12 -3 0 -12 -8 -24 -18 -27 -10 -4 -29 -20 -41 -37 -25 -34 -18 -53 25 -63 27 -7 44 -40 44 -85 0 -16 11 -43 25 -62 38 -53 52 -81 59 -121 11 -60 -5 -68 -143 -68 -65 0 -120 3 -123 6 -3 3 -2 20 2 37 5 18 11 48 14 68 l6 37 77 11 c42 6 78 13 80 14 1 2 -2 17 -7 33 -5 16 -12 45 -15 65 -4 28 -12 39 -37 50 -43 19 -57 43 -40 70 7 11 12 22 10 23 -2 1 -30 10 -63 21 -45 14 -73 32 -114 72 l-54 53 -34 -40 c-42 -48 -78 -54 -93 -14 -6 14 -10 33 -9 42 0 9 5 2 10 -16 15 -49 36 -52 76 -8 28 30 33 43 28 64 -11 45 -30 56 -105 60 -58 4 -74 1 -91 -14 -11 -10 -41 -21 -67 -24 -34 -4 -48 -10 -50 -23 -7 -34 25 -65 83 -82 56 -16 57 -17 91 -89 19 -40 37 -90 41 -112 3 -21 17 -56 31 -77 25 -38 25 -39 8 -70 -36 -65 -110 -138 -152 -148 -72 -18 -262 -29 -292 -18 l-27 11 28 10 c34 12 34 21 2 38 -15 8 -23 19 -20 27 3 7 8 20 11 28 5 11 -1 15 -20 15 -26 0 -35 13 -16 25 16 10 12 22 -10 28 -13 3 -18 10 -14 21 3 9 10 13 15 10 5 -3 9 -1 9 4 0 5 -9 12 -20 15 -17 4 -19 9 -10 31 8 21 7 26 -6 26 -10 0 -14 6 -11 14 8 19 -11 86 -24 86 -5 0 -12 -13 -15 -30 -4 -16 -10 -30 -15 -30 -5 0 -9 -5 -9 -11 0 -5 4 -8 8 -5 5 3 9 -1 9 -9 0 -8 -6 -15 -14 -15 -9 0 -11 -8 -7 -25 5 -19 2 -25 -11 -25 -10 0 -15 -5 -12 -12 20 -49 20 -48 -9 -48 l-29 -1 24 -19 23 -20 -31 -11 c-27 -10 -29 -13 -20 -32 18 -32 -23 -57 -65 -41 -13 5 -14 9 -5 20 9 10 8 15 -2 19 -8 3 -15 21 -16 39 -1 19 -7 45 -14 57 l-12 23 -9 -24 c-12 -30 -16 -49 -17 -72 -1 -10 -9 -18 -18 -18 -13 0 -14 -3 -5 -12 16 -16 15 -28 -3 -28 -8 0 -15 -5 -15 -11 0 -5 4 -7 10 -4 6 3 7 -1 4 -9 -3 -9 -12 -16 -20 -16 -8 0 -14 -5 -14 -11 0 -5 5 -7 10 -4 18 11 11 -4 -12 -25 -19 -17 -19 -20 -4 -20 37 0 3 -18 -47 -25 -76 -11 -106 -27 -37 -20 392 37 1233 47 1725 20 362 -20 865 -29 785 -14 -30 6 -68 17 -85 25 -16 8 -43 18 -59 22 -37 10 -46 32 -14 32 13 0 32 8 43 16 18 13 18 16 4 24 -9 5 -27 18 -40 29 -19 16 -21 20 -7 21 28 0 17 42 -14 54 -32 12 -34 18 -13 36 22 19 18 28 -15 35 -35 8 -37 15 -9 41 l21 19 -24 6 c-24 6 -25 9 -13 46 5 19 3 22 -11 16 -14 -5 -16 -3 -11 12 4 9 2 34 -4 54 -7 20 -14 42 -16 50 -6 21 -23 -1 -27 -33 -1 -14 -5 -29 -9 -32 -3 -3 -3 -17 -1 -31 4 -20 1 -24 -11 -20 -17 7 -21 -8 -5 -18 19 -12 11 -45 -10 -45 -26 0 -25 -8 1 -37 24 -24 25 -21 -27 -38 -15 -5 -15 -7 0 -30 17 -25 16 -26 -12 -36 -23 -8 -29 -15 -25 -30 3 -10 10 -19 16 -19 6 0 -4 -13 -23 -29 l-35 -29 43 -12 c43 -11 44 -12 25 -32 -16 -19 -25 -20 -107 -14 -49 3 -91 8 -93 10 -2 2 1 23 6 46 8 38 7 47 -14 74 -17 23 -24 48 -28 96 -2 36 -6 74 -8 84 -3 13 10 30 40 54 61 46 82 106 78 222 -2 73 1 90 21 121 12 20 22 39 22 43 0 13 -38 5 -53 -12z m-897 -594 c7 -29 10 -64 9 -78 -4 -25 -5 -25 -111 -28 -70 -2 -108 1 -108 8 0 5 7 10 15 10 8 0 19 8 24 19 6 10 40 37 76 61 36 23 65 46 65 51 0 5 4 9 9 9 5 0 15 -24 21 -52z m615 -10 c61 -57 59 -87 -8 -103 -32 -8 -35 4 -7 30 26 24 25 31 -9 66 -29 28 -81 40 -81 18 0 -5 -6 -7 -12 -3 -7 4 2 -7 20 -25 27 -26 31 -34 22 -50 -12 -24 -72 -44 -116 -39 l-31 3 21 65 c23 71 31 76 119 79 31 1 45 -6 82 -41z m168 -46 c23 -20 22 -49 -2 -62 -20 -10 -111 -14 -111 -4 0 3 14 17 30 31 35 29 37 39 13 66 -18 20 -18 20 17 2 19 -10 43 -24 53 -33z m-416 -9 c-3 -10 -5 -4 -5 12 0 17 2 24 5 18 2 -7 2 -21 0 -30z m-1191 -29 l38 -7 -28 -24 c-21 -18 -31 -21 -41 -13 -8 6 -11 18 -8 26 3 8 -1 14 -11 14 -9 0 -16 5 -16 11 0 6 6 9 14 6 8 -3 31 -9 52 -13z"/><path d="M1217 1858 c-33 -19 -43 -21 -87 -12 -28 6 -53 7 -55 3 -5 -7 44 -20 82 -21 15 0 20 -4 16 -12 -4 -6 6 -2 22 8 57 38 85 48 118 42 24 -5 27 -4 12 3 -33 16 -68 12 -108 -11z"/><path d="M1370 1740 c-8 -5 -26 -10 -40 -10 -22 -1 -23 -2 -7 -11 13 -8 24 -7 41 4 12 8 33 17 47 20 l24 4 -25 1 c-14 1 -32 -3 -40 -8z"/></g>
+<g id="word" transform="translate(-10,192.05) scale(.1,-.1)" stroke="none"><path d="M3960 1025 c-36 -7 -67 -13 -69 -14 -2 -1 2 -7 8 -15 10 -12 9 -28 -3 -73 -107 -399 -140 -510 -158 -530 l-21 -23 82 4 c44 1 84 6 87 9 4 3 -1 13 -9 22 -12 11 -13 22 -6 47 12 44 16 46 90 54 l66 6 7 -37 c6 -28 3 -42 -10 -56 -16 -18 -16 -19 4 -19 21 0 114 17 141 26 11 4 10 9 -6 27 -14 15 -25 54 -37 127 -9 58 -31 176 -48 263 -29 151 -29 159 -13 178 18 18 17 19 -11 18 -16 -1 -58 -7 -94 -14z m20 -237 c1 -7 7 -49 15 -92 8 -44 12 -83 9 -87 -5 -9 -84 -23 -90 -16 -3 3 1 31 10 64 9 32 20 77 26 101 10 39 30 58 30 30z"/><path d="M1569 1019 c-7 -4 -18 -5 -24 -2 -5 3 0 -4 13 -16 22 -21 22 -26 22 -261 0 -227 -1 -241 -20 -260 -23 -23 -24 -26 -7 -27 6 0 47 -4 90 -8 81 -8 93 -2 57 30 -18 16 -20 31 -20 157 0 85 4 138 10 138 12 0 160 -292 160 -315 0 -13 11 -16 60 -14 55 2 59 4 45 19 -22 25 -22 521 0 540 28 24 15 30 -65 30 -80 0 -93 -6 -65 -30 12 -10 15 -38 15 -131 0 -66 -4 -119 -8 -119 -4 0 -18 21 -31 48 -18 36 -110 197 -128 221 -6 8 -92 8 -104 0z"/><path d="M2070 1021 c0 -5 7 -14 15 -21 13 -10 15 -53 15 -265 0 -238 -1 -253 -20 -270 -11 -10 -17 -22 -14 -26 7 -12 174 -12 174 0 0 5 -7 14 -15 21 -13 10 -15 53 -15 270 0 228 2 259 17 271 14 12 11 15 -28 21 -64 10 -129 9 -129 -1z"/><path d="M1120 1011 c-80 -6 -84 -7 -62 -21 22 -15 22 -17 22 -261 0 -207 -2 -249 -15 -259 -17 -14 -20 -30 -4 -30 5 0 7 6 3 13 -6 9 -5 9 8 0 8 -7 17 -11 19 -9 3 3 35 6 73 7 68 2 69 3 48 20 -20 15 -22 27 -22 108 0 88 1 91 23 91 18 0 31 -17 69 -95 27 -53 43 -97 38 -100 -27 -17 -2 -25 75 -25 47 0 85 3 85 8 0 4 -9 13 -21 20 -12 8 -43 59 -69 115 l-49 102 30 23 c45 36 59 72 59 152 0 65 -3 74 -28 100 -48 48 -87 54 -282 41z m178 -87 c18 -12 22 -25 22 -68 0 -65 -19 -86 -85 -93 l-45 -6 0 85 c0 47 3 88 7 91 12 13 79 7 101 -9z"/><path d="M2310 1010 c0 -5 4 -10 10 -10 5 0 13 -8 19 -17 12 -24 120 -480 123 -520 l2 -33 73 0 73 0 -6 28 c-7 39 112 491 137 518 10 11 16 24 12 27 -7 8 -163 10 -163 2 0 -3 5 -13 11 -23 9 -14 3 -51 -26 -171 -21 -84 -41 -149 -45 -144 -4 4 -12 31 -17 58 -6 28 -21 94 -34 148 -18 79 -20 102 -11 118 7 10 12 21 12 24 0 3 -38 5 -85 5 -50 0 -85 -4 -85 -10z"/><path d="M183 979 c-31 -15 -48 -33 -64 -65 -20 -42 -21 -56 -17 -232 3 -162 6 -192 23 -226 28 -55 64 -78 129 -84 111 -9 170 21 202 104 9 24 15 46 13 48 -2 2 -27 6 -56 8 -51 5 -52 4 -58 -24 -11 -48 -76 -66 -109 -29 -35 39 -46 369 -14 408 39 47 102 30 113 -31 5 -24 11 -33 23 -30 10 1 34 6 55 9 31 5 37 10 37 30 0 42 -31 92 -70 114 -52 29 -149 29 -207 0z"/><path d="M660 995 c0 -3 5 -13 11 -23 8 -13 -4 -76 -51 -272 -59 -240 -78 -299 -93 -283 -4 3 -7 1 -7 -5 0 -14 15 -15 99 -2 71 10 79 14 62 33 -15 19 -3 75 18 81 9 3 40 6 70 8 52 3 55 2 64 -26 7 -20 6 -35 -2 -48 -6 -10 -11 -21 -11 -24 0 -6 162 5 169 12 3 3 -5 11 -16 19 -11 8 -23 25 -25 37 -3 13 -34 124 -68 247 -43 153 -59 226 -52 229 7 2 12 8 12 13 0 5 -40 9 -90 9 -49 0 -90 -2 -90 -5z m119 -285 c12 -44 19 -85 16 -90 -9 -15 -85 -12 -85 3 0 24 35 167 41 167 3 0 16 -36 28 -80z"/><path d="M2880 978 c-72 -37 -80 -62 -80 -266 0 -123 4 -182 14 -205 50 -120 252 -145 322 -40 18 28 22 51 27 205 4 106 2 189 -4 210 -27 98 -175 148 -279 96z m134 -69 c14 -7 29 -24 34 -38 5 -14 6 -99 3 -189 -5 -147 -8 -165 -25 -178 -28 -20 -69 -17 -94 6 -21 20 -22 29 -22 191 0 167 0 170 25 194 27 28 42 30 79 14z"/><path d="M3277 984 c-4 -4 0 -15 9 -25 18 -20 20 -95 8 -374 -6 -132 -9 -153 -27 -172 -25 -28 -20 -30 86 -36 77 -5 90 0 62 23 -11 10 -15 36 -15 112 l0 99 27 -3 c24 -3 31 -13 65 -103 25 -65 34 -103 28 -109 -22 -22 -6 -27 75 -25 47 1 85 4 85 6 0 3 -9 12 -19 21 -18 16 -91 197 -91 226 0 8 12 21 26 31 63 41 87 198 41 266 -37 55 -66 64 -217 67 -74 2 -139 0 -143 -4z m248 -106 c25 -19 27 -26 23 -76 -6 -69 -38 -102 -99 -102 l-39 0 0 93 c0 52 3 97 7 100 15 15 81 6 108 -15z"/></g>
+</defs></svg>
+<header><svg viewBox="0 -20 408 176" role="img" aria-label="Carnivora"><circle cx="175" cy="14" r="31" fill="#b65832"/><g fill="currentColor"><use href="#beasts"/><use href="#word"/></g></svg><button id="lang" type="button"></button></header>
+<main id="main" tabindex="-1"></main>
+<nav id="nav"></nav>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i), WA='201286330330', KEY='carnivora-app-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- catalogue: 43 products, 53 pack sizes ----------
+   id, pet, type, life stage, English, Arabic, sizes [[label, SKU]], pack colour, pack words */
+const dry=(id,pet,stage,en,ar,sizes,col,w)=>({id,pet,type:'dry',stage,en,ar,sizes,col,w});
+const K='#1b2d43',F='#263a26',PL='#3b2e42',T='#b65832',N='#433727';
+const P=[
+ dry('starter','dog','starter','Starter Dry Dog Food','ستارتر، طعام جاف للكلاب',[['4 kg','CRV-DRY-12'],['12.5 kg','CRV-DRY-17']],'#dba56f','STARTER'),
+ dry('puppy','dog','puppy','Puppy Dry Dog Food','طعام جاف للجراء',[['4 kg','CRV-DRY-13'],['12.5 kg','CRV-DRY-18']],K,'PUPPY'),
+ dry('adult-dog','dog','adult','Adult Dry Dog Food','طعام جاف للكلاب البالغة',[['4 kg','CRV-DRY-14'],['12.5 kg','CRV-DRY-19']],F,'ADULT DOG'),
+ dry('senior-dog','dog','senior','Senior Dry Dog Food','طعام جاف للكلاب المسنّة',[['4 kg','CRV-DRY-15'],['10 kg','CRV-DRY-16'],['12.5 kg','CRV-DRY-20']],N,'SENIOR DOG'),
+ dry('toy-puppy','dog','puppy','Small & Toy Puppy Dry Dog Food','طعام جاف لجراء السلالات الصغيرة',[['1 kg','CRV-DRY-03']],K,'SMALL & TOY|PUPPY'),
+ dry('toy-adult','dog','adult','Small & Toy Adult Dry Dog Food','طعام جاف للكلاب البالغة من السلالات الصغيرة',[['1 kg','CRV-DRY-04']],F,'SMALL & TOY|ADULT'),
+ dry('pro-dog','dog','adult','Professional Line Dry Dog Food','الخط الاحترافي، طعام جاف للكلاب',[['1 kg','CRV-DRY-09'],['20 kg','CRV-DRY-21']],T,'PROFESSIONAL'),
+ dry('mother-baby','cat','mother','Mother & Baby Dry Cat Food','طعام جاف للأم وصغار القطط',[['500 g','CRV-DRY-01'],['1 kg','CRV-DRY-05']],T,'MOTHER|& BABY'),
+ dry('kitten','cat','kitten','Kitten Dry Cat Food','طعام جاف للقطط الصغيرة',[['500 g','CRV-DRY-02'],['1 kg','CRV-DRY-06']],PL,'KITTEN'),
+ dry('adult-cat','cat','adult','Adult Dry Cat Food','طعام جاف للقطط البالغة',[['1 kg','CRV-DRY-07'],['2 kg','CRV-DRY-11']],F,'ADULT CAT'),
+ dry('sterilised-cat','cat','sterilised','Sterilised Dry Cat Food','طعام جاف للقطط المعقّمة',[['1 kg','CRV-DRY-08'],['2 kg','CRV-DRY-10']],N,'STERILISED|CAT')
+];
+const M={chicken:['Chicken','دجاج'],beef:['Beef','لحم بقري'],liver:['Liver','كبدة'],seafood:['Seafood','مأكولات بحرية'],egg:['Milk & Egg','حليب وبيض']};
+const W={dogA:['dog','adult','Adult Dogs','للكلاب البالغة',F],dogP:['dog','puppy','Puppies','للجراء',K],dogS:['dog','adult','Small & Toy Adult Dogs','للكلاب البالغة من السلالات الصغيرة',F],catA:['cat','adult','Adult Cats','للقطط البالغة',T],catK:['cat','kitten','Kittens','للقطط الصغيرة',PL],catS:['cat','sterilised','Adult Cats','للقطط البالغة',N]};
+const wet=(line,ar,who,m)=>{const [pet,stage,e,a,col]=W[who],f=M[m];P.push({id:[line,m,who].join('-').toLowerCase().replace(/[^a-z-]/g,''),pet,type:'wet',stage,en:`${line} ${f[0]} for ${e}`,ar:`${ar} ${f[1]} ${a}`,sizes:[['400 g','']],col,w:line.replace('Sterilised ','').toUpperCase()+'|'+f[0].toUpperCase()})};
+for(const m of ['chicken','beef','liver','seafood'])wet('Wild Meal','وايلد ميل',"dogA",m);
+for(const m of ['chicken','beef'])wet('Puppy Meal','وجبة الجراء','dogP',m);
+wet('Wild Meal','وايلد ميل','dogS','egg');
+for(const m of ['chicken','beef','liver','seafood'])wet('Wild Meal','وايلد ميل','catA',m);
+for(const m of ['chicken','seafood'])wet('Wild Meal','وايلد ميل','catK',m);
+wet('Sterilised Wild Meal','وايلد ميل للقطط المعقّمة','catS','chicken');
+for(const w of ['dogA','dogP','catA'])for(const m of ['chicken','beef'])wet('Paté','باتيه',w,m);
+for(const m of ['chicken','seafood'])wet('Paté','باتيه','catK',m);
+for(const [pet,en,ar,g] of [['dog','Chicken Jerky','شرائح دجاج مجففة',250],['dog','Turkey Jerky','شرائح ديك رومي مجففة',250],['dog','Duck Jerky','شرائح بط مجففة',250],['dog','Beef Liver','كبدة بقري',140],['dog','Pig Liver','كبدة خنزير',140],['dog','Chicken Hearts','قلوب دجاج',140],['dog','Beef Tripe','كرشة بقري',140],['cat','Chicken Jerky','شرائح دجاج مجففة',100],['cat','Duck Jerky','شرائح بط مجففة',100],['cat','Beef Liver','كبدة بقري',100]])
+ P.push({id:'treat-'+pet+'-'+en.toLowerCase().replace(' ','-'),pet,type:'treat',stage:'treat',en:`${en} ${pet=='dog'?'Dog':'Cat'} Treats`,ar:`مكافآت ${pet=='dog'?'للكلاب':'للقطط'}، ${ar}`,sizes:[[g+' g','']],col:pet=='dog'?T:PL,w:en.toUpperCase().replace(' ','|')});
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+
+/* ---------- words ---------- */
+const L={en:{
+ other:'العربية',home:'Home',shop:'Shop',pet:'My pet',guides:'Guides',basket:'Basket',
+ tag:'Back to Nature',lead:'Better Wellbeing, Greater Peace of Mind.',forDog:'I have a dog',forCat:'I have a cat',
+ story:'Complete dry food and everyday wet food for dogs and cats, made in Egypt. Carefully chosen ingredients, labels that clearly show what is inside, and prices that suit everyday feeding, so you can feel confident about what goes in the bowl.',
+ range:'Our range',dogs:'Dogs',cats:'Cats',dogT:'Dog Treats',catT:'Cat Treats',all:'All',dry:'Dry',wet:'Wet',search:'Search the range',n:n=>n+(n==1?' product':' products'),none:'Nothing matches that search.',clear:'Clear search',
+ change:'Changing food?',changeP:'Plan a gentle 10-day switch and tick off each day.',plan:'Plan the switch',
+ size:'Pack size',sizes:n=>n+' sizes',add:'Add to basket',added:'Added to basket',price:'Price confirmed on WhatsApp',info:'Ingredients, analysis and the feeding guide are on the pack. Have a question before you order? Ask us.',ask:'Ask on WhatsApp',askT:n=>`Hello Carnivora, I have a question about ${n}.`,art:'Illustration. The product picture is coming.',close:'Close',less:'One fewer',more:'One more',
+ find:'Find the right recipe',findP:'Choose what fits your pet.',name:"Pet's name (optional)",kind:'Your pet',dog:'Dog',cat:'Cat',age:'Life stage',breed:'Breed size',reg:'Medium or large',small:'Small or toy',
+ st:{starter:'Very young',puppy:'Puppy',adult:'Adult',senior:'Senior',mother:'Mother with kittens',kitten:'Kitten',sterilised:'Sterilised adult'},
+ match:n=>n?`Our pick for ${n}`:'Our pick',see:'See this recipe',also:'Wet food for the same life stage',vet:'If your pet has a health condition, ask your vet first.',
+ sw:'10-day food switch',swP:'Follow the feeding guide on the bag and keep fresh water available. If your pet shows any digestive upset, slow down and speak to your vet.',start:'First day',day:'Day',done:n=>`${n} of 10 days done`,reset:'Start again',mixK:'The bar shows how much of the bowl is Carnivora.',
+ empty:'Your basket is empty',emptyP:'Add food from the range, then send your order on WhatsApp.',browse:'Browse the range',yours:'Your order',nm:'Your name',area:'Area',areaP:'For example: Maadi, Cairo',where:'We deliver in Greater Cairo and Giza.',note:'Note (optional)',msg:'Your message to us',send:'Open in WhatsApp',copy:'Copy message',copied:'Message copied',failed:'Copy did not work. Select the text instead.',need:'Add your name and area first.',how:'We reply with the price, delivery time and how to pay. Nothing is charged in the app.',remove:'Removed from basket',
+ hi:'Hello Carnivora, I would like to order:',deliver:'Delivery area',
+ help:'Delivery, returns and contact',help1:'We deliver in Greater Cairo and Giza.',help2:'Returns and exchanges are open for 7 days. Message us on WhatsApp to start one.',talk:'Message us on WhatsApp',
+ g:[['How to read a pet food label','Five things to check on any bag before you buy.','Every bag tells a story, if you know where to look. Here are five things to check before you buy any pet food.',[['Life stage.',"Is the food made for your pet's age: puppy or kitten, adult or senior? Choosing the right life stage is the first step."],['Ingredients list.','Ingredients are usually listed from the largest amount to the smallest by weight, so the first few tell you most about the recipe.'],['Analysis.','This shows the levels of protein, fat, fibre and moisture. Compare foods of the same type, dry with dry and wet with wet.'],['Feeding guide.',"Use it as a starting point, then adjust to your pet's weight and activity. If your pet has a health condition, ask your vet first."],['Storage.','Keep the bag sealed and in a cool, dry place.']],'At Carnivora, we write our labels to be easy to read, so you always know what you are feeding. Good care should never be a gamble.'],
+ ["Switching your pet's food, step by step",'A gentle 10-day plan for changing to Carnivora.',"A new food works best when the change is slow. Switch gradually over about 7 to 10 days, mixing a little more Carnivora into your pet's usual food each day.",[['Days 1 to 3:','about one quarter Carnivora, three quarters the usual food.'],['Days 4 to 6:','half and half.'],['Days 7 to 9:','about three quarters Carnivora.'],['Day 10:','100% Carnivora.']],'Follow the feeding guide on the bag and keep fresh water available. If your pet shows any digestive upset, slow down and speak to your vet.'],
+ ['Choosing the right Carnivora recipe for your pet','Find the recipe that fits your dog or cat.','Our recipes are made for each life stage, so choosing is simple.',[['Dogs:','Starter, Puppy, Adult and Senior, with Small & Toy recipes for smaller breeds and a Professional Line.'],['Cats:','Kitten, Mother & Baby, Adult and Sterilised.'],['Sizes:','most recipes come in more than one pack size, so you can try a small bag first.']],"Not sure which one suits your pet? Start with your pet's age and size, ask your vet if there is a health condition, or message us on WhatsApp and we will help you choose."]]
+},ar:{
+ other:'English',home:'الرئيسية',shop:'المنتجات',pet:'أليفي',guides:'نصائح',basket:'السلة',
+ tag:'عودة إلى الطبيعة',lead:'صحة أفضل، وراحة بال أكبر.',forDog:'عندي كلب',forCat:'عندي قطة',
+ story:'طعام جاف متكامل وطعام رطب يومي للكلاب والقطط، مُصنّع في مصر. مكونات مختارة بعناية، وملصقات توضح المحتويات بوضوح تام، وأسعار مناسبة ومستمرة؛ لتطمئن تماماً لما تقدمه لحيوانك الأليف في وعاء طعامه.',
+ range:'منتجاتنا',dogs:'الكلاب',cats:'القطط',dogT:'مكافآت الكلاب',catT:'مكافآت القطط',all:'الكل',dry:'جاف',wet:'رطب',search:'ابحث في المنتجات',n:n=>'عدد المنتجات: '+n,none:'لا توجد نتائج مطابقة.',clear:'مسح البحث',
+ change:'هل تغيّر الطعام؟',changeP:'خطّط لانتقال تدريجي خلال 10 أيام وتابع كل يوم.',plan:'ابدأ الخطة',
+ size:'حجم العبوة',sizes:n=>n+' أحجام',add:'أضف إلى السلة',added:'أُضيف إلى السلة',price:'يُؤكَّد السعر على واتساب',info:'المكونات والتحليل ودليل التغذية موجودة على العبوة. لديك سؤال قبل الطلب؟ راسلنا.',ask:'اسأل على واتساب',askT:n=>`مرحباً كارنيفورا، لدي سؤال عن ${n}.`,art:'رسم توضيحي للعبوة. صور المنتجات قريباً.',close:'إغلاق',less:'إنقاص واحد',more:'زيادة واحد',
+ find:'اختر الوصفة المناسبة',findP:'اختر ما يناسب حيوانك الأليف.',name:'اسم حيوانك الأليف (اختياري)',kind:'حيوانك الأليف',dog:'كلب',cat:'قطة',age:'المرحلة العمرية',breed:'حجم السلالة',reg:'متوسطة أو كبيرة',small:'صغيرة',
+ st:{starter:'صغير جداً',puppy:'جرو',adult:'بالغ',senior:'مسنّ',mother:'أم مع صغارها',kitten:'قطة صغيرة',sterilised:'بالغة معقّمة'},
+ match:n=>n?`اختيارنا لـ ${n}`:'اختيارنا لك',see:'اعرض هذه الوصفة',also:'طعام رطب للمرحلة نفسها',vet:'إذا كان لدى حيوانك حالة صحية، فاستشر الطبيب البيطري أولاً.',
+ sw:'تغيير الطعام في 10 أيام',swP:'اتبع دليل التغذية على العبوة ووفّر ماءً نظيفاً دائماً. إذا ظهر أي اضطراب هضمي، فأبطئ التغيير واستشر الطبيب البيطري.',start:'اليوم الأول',day:'اليوم',done:n=>`اكتمل ${n} من 10 أيام`,reset:'ابدأ من جديد',mixK:'يوضح الشريط نسبة كارنيفورا في الوعاء.',
+ empty:'سلتك فارغة',emptyP:'أضف الطعام من منتجاتنا ثم أرسل طلبك على واتساب.',browse:'تصفح المنتجات',yours:'طلبك',nm:'اسمك',area:'المنطقة',areaP:'مثال: المعادي، القاهرة',where:'نوصّل داخل القاهرة الكبرى والجيزة.',note:'ملاحظة (اختياري)',msg:'رسالتك إلينا',send:'افتح في واتساب',copy:'انسخ الرسالة',copied:'تم نسخ الرسالة',failed:'تعذّر النسخ. حدّد النص بدلاً من ذلك.',need:'أضف اسمك ومنطقتك أولاً.',how:'سنرد بالسعر وموعد التوصيل وطريقة الدفع. لا يُخصم أي مبلغ داخل التطبيق.',remove:'أُزيل من السلة',
+ hi:'مرحباً كارنيفورا، أود أن أطلب:',deliver:'منطقة التوصيل',
+ help:'التوصيل والاسترجاع والتواصل',help1:'نوصّل داخل القاهرة الكبرى والجيزة.',help2:'الاسترجاع والاستبدال متاحان خلال 7 أيام. راسلنا على واتساب للبدء.',talk:'راسلنا على واتساب',
+ g:[['كيف تقرأ ملصق طعام الحيوانات الأليفة','خمسة أشياء تتحقق منها قبل الشراء.','كل عبوة تحكي قصة إذا عرفت أين تنظر. إليك خمسة أشياء تتحقق منها قبل شراء أي طعام.',[['المرحلة العمرية:','هل الطعام مناسب لعمر حيوانك: صغير أم بالغ أم مسنّ؟ هذه هي الخطوة الأولى.'],['قائمة المكونات:','تُرتَّب المكونات عادةً من الأكبر وزناً إلى الأصغر، لذلك تخبرك المكونات الأولى بالكثير عن الوصفة.'],['التحليل:','يوضح نسب البروتين والدهون والألياف والرطوبة. قارن الجاف بالجاف والرطب بالرطب.'],['دليل التغذية:','اعتبره نقطة بداية، ثم عدّل الكمية حسب وزن حيوانك ونشاطه. وعند وجود حالة صحية، استشر الطبيب البيطري أولاً.'],['التخزين:','احفظ العبوة مغلقة في مكان بارد وجاف.']],'في كارنيفورا نكتب ملصقاتنا بوضوح، لتعرف دائماً ما تقدمه لحيوانك.'],
+ ['تغيير طعام حيوانك خطوة بخطوة','خطة تدريجية من 10 أيام للانتقال إلى كارنيفورا.','ينجح الطعام الجديد أكثر عندما يكون التغيير بطيئاً. انتقل تدريجياً خلال 7 إلى 10 أيام.',[['الأيام 1 إلى 3:','ربع كارنيفورا وثلاثة أرباع الطعام المعتاد.'],['الأيام 4 إلى 6:','نصف ونصف.'],['الأيام 7 إلى 9:','ثلاثة أرباع كارنيفورا.'],['اليوم 10:','كارنيفورا بالكامل.']],'اتبع دليل التغذية على العبوة ووفّر ماءً نظيفاً. إذا ظهر أي اضطراب هضمي، فأبطئ واستشر الطبيب البيطري.'],
+ ['اختيار وصفة كارنيفورا المناسبة','اعثر على الوصفة التي تناسب كلبك أو قطتك.','وصفاتنا مصممة لكل مرحلة عمرية، لذلك الاختيار سهل.',[['الكلاب:','ستارتر، وجراء، وبالغة، ومسنّة، مع وصفات للسلالات الصغيرة والخط الاحترافي.'],['القطط:','صغيرة، وأم وصغارها، وبالغة، ومعقّمة.'],['الأحجام:','تتوفر معظم الوصفات بأكثر من حجم، لتجرب عبوة صغيرة أولاً.']],'لست متأكداً؟ ابدأ بعمر حيوانك وحجمه، واستشر الطبيب البيطري عند وجود حالة صحية، أو راسلنا على واتساب.']]
+}};
+
+/* ---------- state ---------- */
+const today=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+const S={lang:'en',col:'dogs',type:'all',q:'',cart:{},pet:{name:'',kind:'dog',stage:'adult',small:false},plan:{start:today(),done:[]},me:{name:'',area:'',note:''}};
+const load=o=>{if(!o||typeof o!='object')return;for(const k in S)if(o[k]!==undefined)S[k]=S[k]&&typeof S[k]=='object'?{...S[k],...o[k]}:o[k];for(const k in S.cart)if(!by[k.split('~')[0]])delete S.cart[k]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let t=L.en;const un=s=>S.lang=='ar'?s.replace('kg','كجم').replace(' g',' جم'):s, nm=p=>p[S.lang], count=()=>Object.values(S.cart).reduce((a,b)=>a+b,0), wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+
+/* ---------- drawings ---------- */
+const logo=(x,y,w,c)=>`<svg x="${x}" y="${y}" width="${w}" height="${w*.43}" viewBox="0 -20 408 176"><circle cx="175" cy="14" r="31" fill="#b65832"/><g fill="${c}"><use href="#beasts"/><use href="#word"/></g></svg>`;
+const words=(w,x,y,s)=>w.split('|').map((l,i)=>`<text x="${x}" y="${y+i*(s+2)}" font-size="${s}" text-anchor="middle" fill="#fff" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700">${esc(l)}</text>`).join('');
+/* real pack pictures, one file per product id in img/. Products without one keep the drawing. */
+const PIC=['adult-cat','adult-dog','kitten','mother-baby','pat-beef-cata','pat-beef-doga','pat-beef-dogp','pat-chicken-cata','pat-chicken-catk','pat-chicken-doga','pat-chicken-dogp','pat-seafood-catk','pro-dog','puppy','puppymeal-beef-dogp','puppymeal-chicken-dogp','senior-dog','starter','sterilised-cat','sterilisedwildmeal-chicken-cats','toy-adult','toy-puppy','treat-cat-beef-liver','treat-cat-chicken-jerky','treat-cat-duck-jerky','treat-dog-beef-liver','treat-dog-beef-tripe','treat-dog-chicken-hearts','treat-dog-chicken-jerky','treat-dog-duck-jerky','treat-dog-pig-liver','treat-dog-turkey-jerky','wildmeal-beef-cata','wildmeal-beef-doga','wildmeal-chicken-cata','wildmeal-chicken-catk','wildmeal-chicken-doga','wildmeal-egg-dogs','wildmeal-liver-cata','wildmeal-liver-doga','wildmeal-seafood-cata','wildmeal-seafood-catk','wildmeal-seafood-doga'];
+const pack=p=>PIC.includes(p.id)?`<img src="img/${p.id}.webp" alt="${esc(`Carnivora ${p.en} ${p.type=='wet'?'can':p.type=='treat'?'jar':'bag'}`)}" decoding="async">`:draws(p);
+const draws=p=>{const c=p.col,two=p.w.includes('|'),s=Math.min(12,96/Math.max(...p.w.split('|').map(x=>x.length))*1.7);
+ if(p.type=='wet')return `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="62" cy="136" rx="48" ry="8" fill="#0003"/><path d="M14 38v88c0 7 20 13 46 13s46-6 46-13V38z" fill="#fbe9d2"/><path d="M14 84c22 12 70 12 92 0v42c0 7-20 13-46 13s-46-6-46-13z" fill="${c}"/><path d="M90 41v93c10-2 16-5 16-8V38z" fill="#0002"/><ellipse cx="60" cy="38" rx="46" ry="11" fill="#cfd2cf"/><ellipse cx="60" cy="37" rx="39" ry="8" fill="#eef0ee"/><path d="M54 36c0-4 16-4 16 0s-16 4-16 0" fill="none" stroke="#9aa09b" stroke-width="2"/>${logo(24,53,72,N)}${words(p.w,60,two?107:114,s)}</svg>`;
+ if(p.type=='treat')return `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="62" cy="140" rx="42" ry="7" fill="#0003"/><path d="M22 14h76l4 122q-42 8-84 0z" fill="#fbe9d2"/><path d="M22 14h76v12H22z" fill="${c}"/><circle cx="60" cy="20" r="4" fill="#fbe9d2"/><path d="M19 98q41-22 82 0l1 38q-42 8-84 0z" fill="${c}"/><path d="M88 14h10l4 122-12 3z" fill="#0002"/>${logo(26,42,68,N)}${words(p.w,60,two?112:118,s)}</svg>`;
+ return `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="62" cy="142" rx="46" ry="7" fill="#0003"/><path d="M18 8h84l-3 14 5 110q-2 9-10 9H26q-8 0-10-9l5-110z" fill="#fbe9d2"/><path d="M18 8h84l-3 12H21z" fill="${c}"/><path d="M17 104q20-22 42-8t45-6l1 42q-3 9-11 9H26q-8 0-10-9z" fill="${c}"/><path d="M20 90q-1-22 12-32 3 20-8 36zM98 88q-4-14 4-24l1 24z" fill="#b65832"/><path d="M27 92q2-14 13-20-1 15-9 22z" fill="#6f7a4a"/><path d="M90 8h12l-3 14 5 110q-2 9-10 9h-5z" fill="#0002"/>${logo(26,28,68,N)}${words(p.w,60,two?115:121,s)}</svg>`};
+const tree=(x,y,h,f)=>`<path fill="${f}" d="M${x} ${y-h}l${h*.2} ${h*.36}h-${h*.08}l${h*.17} ${h*.27}h-${h*.1}l${h*.18} ${h*.37}H${x+h*.05}v${h*.1}h-${h*.1}v-${h*.1}H${x-h*.37}l${h*.18}-${h*.37}h-${h*.1}l${h*.17}-${h*.27}h-${h*.08}z"/>`;
+const scene=()=>`<svg viewBox="${innerWidth>=600?'-440 110 840 390':'0 0 400 500'}" preserveAspectRatio="${innerWidth>=600?'xMaxYMax':'xMidYMax'} slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#131a13"/><stop offset=".55" stop-color="#2c3b2a"/><stop offset="1" stop-color="#8a5a38"/></linearGradient></defs><path fill="url(#sky)" d="M-440 0h860v500h-860z"/><circle cx="222" cy="292" r="82" fill="#b65832"/><circle cx="222" cy="292" r="67" fill="#c96a40"/><path fill="#3a4a35" d="M-440 340q220-60 440-10 60-46 120-14t120-10 160-4v200h-840z"/>${[-390,-340,-210,-90,-50,14,48,330,366,392].map((x,i)=>tree(x,352,[70,96,60,88,64,84,60,66,92,58][i],'#2a3828')).join('')}<path fill="#1f2b1e" d="M-440 380q220-30 440-8 100-34 210-16t190-8v160h-840z"/><g transform="translate(-9,268) scale(1.05)" fill="#0b100b"><use href="#beasts"/></g><path fill="#0b100b" d="M-440 392q220-24 440-14 120-22 240-14t160-2v140h-840z"/>${tree(24,398,96,'#0b100b')}${tree(382,392,112,'#0b100b')}</svg>`;
+
+/* ---------- views ---------- */
+const card=p=>`<button type="button" class="p" data-open="${p.id}"><span class="pic">${pack(p)}</span><span class="t">${esc(nm(p))}<small>${p.sizes.length>1?t.sizes(p.sizes.length):`<bdi>${un(p.sizes[0][0])}</bdi>`}</small></span></button>`;
+const chip=(k,v,l,on)=>`<button type="button" class="chip" id="c-${k}-${v}" data-set="${k}" data-v="${v}" aria-pressed="${on}">${l}</button>`;
+const list=()=>{const [pet,tr]={dogs:['dog'],cats:['cat'],dogT:['dog',1],catT:['cat',1]}[S.col];const q=S.q.trim().toLowerCase();
+ return P.filter(p=>q?(p.en+' '+p.ar).toLowerCase().includes(q):p.pet==pet&&(p.type=='treat')==!!tr&&(tr||S.type=='all'||p.type==S.type))};
+const results=()=>{const r=list();return `<p class="soft" role="status">${t.n(r.length)}</p>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>`:`<p>${t.none}</p><button type="button" class="ghost" data-act="clear">${t.clear}</button>`)};
+const pick=()=>{const {kind,stage,small}=S.pet;return kind=='cat'?by[{mother:'mother-baby',kitten:'kitten',sterilised:'sterilised-cat'}[stage]||'adult-cat']:stage=='starter'?by.starter:stage=='senior'?by['senior-dog']:stage=='puppy'?by[small?'toy-puppy':'puppy']:by[small?'toy-adult':'adult-dog']};
+const share=d=>d<4?25:d<7?50:d<10?75:100;
+const dayDate=d=>{const [y,m,x]=S.plan.start.split('-').map(Number);return new Date(y,m-1,x+d-1)};
+const lines=()=>Object.entries(S.cart).map(([k,n])=>{const [id,i]=k.split('~'),p=by[id],z=p.sizes[i]||p.sizes[0];return {k,n,p,z}});
+const message=()=>[t.hi,'',...lines().map(({n,p,z})=>`${n} × ${nm(p)}, ${un(z[0])}${z[1]?` (${z[1]})`:''}`),'',`${t.nm}: ${S.me.name}`,`${t.deliver}: ${S.me.area}`,...(S.me.note?[`${t.note.split(' (')[0]}: ${S.me.note}`]:[])].join('\n');
+const help=()=>`<div class="band"><h2>${t.help}</h2><p>${t.help1}</p><p>${t.help2}</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}">${t.talk}</a><p class="sm"><bdi>+20 128 633 0330</bdi> · <bdi>carnivorapets.com</bdi></p></div>`;
+const V={
+ home:()=>`<div class="hero">${scene()}<div><h1>${t.tag}</h1><p>${t.lead}</p><div class="pick"><button type="button" class="btn k" data-act="dog">${t.forDog}</button><button type="button" class="btn k" data-act="cat">${t.forCat}</button></div></div></div>
+ <section><p style="font-size:18px;max-width:62ch">${t.story}</p><h2>${t.range}</h2><div class="grid">${[['dogs','adult-dog'],['cats','kitten'],['dogT','treat-dog-chicken-jerky'],['catT','treat-cat-beef-liver']].map(([c,i])=>`<button type="button" class="p" data-col="${c}"><span class="pic">${pack(by[i])}</span><span class="t">${t[c]}</span></button>`).join('')}</div>
+ <div class="band dark"><h2>${t.change}</h2><p>${t.changeP}</p><a class="btn k" href="#pet" data-act="plan">${t.plan}</a></div>${help()}</section>`,
+ shop:()=>`<section><h2>${t.range}</h2><input id="q" type="search" aria-label="${t.search}" placeholder="${t.search}" value="${esc(S.q)}"><div class="row">${['dogs','cats','dogT','catT'].map(c=>chip('col',c,t[c],!S.q&&S.col==c)).join('')}</div><div class="row" id="types" ${S.col.endsWith('T')||S.q?'hidden':''}>${['all','dry','wet'].map(c=>chip('type',c,t[c],S.type==c)).join('')}</div><div id="res" style="display:grid;gap:14px">${results()}</div></section>`,
+ pet:()=>{const p=S.pet,r=pick(),st=p.kind=='dog'?['starter','puppy','adult','senior']:['mother','kitten','adult','sterilised'],w=P.filter(x=>x.type=='wet'&&x.pet==p.kind&&x.stage==({starter:'puppy',senior:'adult',mother:'kitten'}[p.stage]||p.stage)).slice(0,4),dn=S.plan.done.length,now=today();
+ const showWet=!['starter','mother','senior'].includes(p.stage)&&w.length;
+ return `<section><h2>${t.find}</h2><div class="two" style="display:grid;gap:18px"><div style="display:grid;gap:18px"><label class="f">${t.name}<input id="petname" maxlength="24" value="${esc(p.name)}" autocomplete="off"></label><fieldset><legend>${t.kind}</legend><div class="wrap">${['dog','cat'].map(k=>chip('kind',k,t[k],p.kind==k)).join('')}</div></fieldset><fieldset><legend>${t.age}</legend><div class="wrap">${st.map(k=>chip('stage',k,t.st[k],p.stage==k)).join('')}</div></fieldset>${p.kind=='dog'&&['puppy','adult'].includes(p.stage)?`<fieldset><legend>${t.breed}</legend><div class="wrap">${chip('small','0',t.reg,!p.small)}${chip('small','1',t.small,p.small)}</div></fieldset>`:''}</div>
+ <div class="band res">${pack(r)}<div style="display:grid;gap:10px"><p id="match">${esc(t.match(p.name))}</p><h3>${esc(nm(r))}</h3><button type="button" class="btn" data-open="${r.id}">${t.see}</button></div></div></div><p class="soft">${t.vet}</p>
+ ${showWet?`<h3>${t.also}</h3><div class="grid">${w.map(card).join('')}</div>`:''}
+ <h2 id="switch" style="margin-top:14px">${t.sw}</h2><p>${t.mixK}</p><div class="two" style="display:grid;gap:18px"><div style="display:grid;gap:14px"><label class="f">${t.start}<input id="start" type="date" value="${esc(S.plan.start)}"></label><p><b>${t.done(dn)}</b></p><p class="soft">${t.swP}</p><button type="button" class="ghost" data-act="reset">${t.reset}</button></div><div class="days">${Array.from({length:10},(_,i)=>{const d=i+1,x=dayDate(d),iso=[x.getFullYear(),x.getMonth()+1,x.getDate()].map(v=>String(v).padStart(2,'0')).join('-');return `<label class="day${iso==now?' now':''}"><input type="checkbox" id="d${d}" data-day="${d}" ${S.plan.done.includes(d)?'checked':''}><span>${t.day} ${d}<br><small class="soft">${x.toLocaleDateString(S.lang=='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'short'})}</small></span><span class="mix"><i style="width:${share(d)}%">${share(d)}%</i></span></label>`}).join('')}</div></div></section>`},
+ guides:()=>`<section><h2>${t.guides}</h2><div>${t.g.map((g,i)=>`<details class="g" ${i?'':'open'}><summary><h3>${esc(g[0])}</h3><span class="soft">${esc(g[1])}</span></summary><div><p>${esc(g[2])}</p><ul>${g[3].map(x=>`<li><b>${esc(x[0])}</b> ${esc(x[1])}</li>`).join('')}</ul><p>${esc(g[4])}</p><a class="ghost" href="#${i==1?'pet':i?'pet':'shop'}" ${i==1?'data-act="plan"':''}>${i==1?t.plan:i?t.find:t.browse}</a></div></details>`).join('')}</div>${help()}</section>`,
+ basket:()=>count()?`<section><h2>${t.yours}</h2><div class="two" style="display:grid;gap:24px"><div style="display:grid;gap:12px">${lines().map(({k,n,p,z})=>`<div class="item">${pack(p)}<div><b>${esc(nm(p))}</b><br><span class="soft"><bdi>${un(z[0])}</bdi></span></div>${qty(k,n)}</div>`).join('')}<p class="soft">${t.how}</p></div><div style="display:grid;gap:14px"><label class="f">${t.nm}<input id="myname" data-me="name" autocomplete="name" value="${esc(S.me.name)}"></label><label class="f">${t.area}<input id="myarea" data-me="area" placeholder="${t.areaP}" value="${esc(S.me.area)}"></label><p class="soft sm">${t.where}</p><label class="f">${t.note}<input id="mynote" data-me="note" value="${esc(S.me.note)}"></label><div class="band"><h3>${t.msg}</h3><pre id="msg" dir="auto">${esc(message())}</pre><a class="btn" id="send" target="_blank" rel="noopener">${t.send}</a><button type="button" class="ghost" data-act="copy">${t.copy}</button></div></div></div></section>`
+ :`<section style="justify-items:start"><svg viewBox="90 -20 260 105" style="width:100%;max-height:200px"><circle cx="175" cy="14" r="31" fill="#b65832"/><g fill="var(--ink)"><use href="#beasts"/></g></svg><h2>${t.empty}</h2><p>${t.emptyP}</p><a class="btn" href="#shop">${t.browse}</a></section>`
+};
+const qty=(k,n)=>`<div class="q"><button type="button" data-q="${k}" data-d="-1" aria-label="${t.less}">−</button><b>${n}</b><button type="button" data-q="${k}" data-d="1" aria-label="${t.more}">+</button></div>`;
+const IC={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',shop:'M6 3h12l-1 4 2 12q0 2-2 2H7q-2 0-2-2L7 7zM7 7h10M9 13h6',pet:'M12 12c-3 0-6 3-6 6 0 4 4 2 6 2s6 2 6-2c0-3-3-6-6-6zM5 9v2M9.500 4v3M14.500 4v3M19 9v2',guides:'M12 6q-4-3-9-2v15q5-1 9 2 4-3 9-2V4q-5-1-9 2zv15',basket:'M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6'};
+IC.guides='M12 6q-4-3-9-2v15q5-1 9 2 4-3 9-2V4q-5-1-9 2M12 6v15';
+let view='home';
+const nav=()=>$('nav').innerHTML=Object.keys(V).map(k=>`<a href="#${k}" ${view==k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>${t[k]}${k=='basket'&&count()?`<b>${count()}</b>`:''}</a>`).join('');
+const link=()=>{const a=$('send');if(!a)return;$('msg').textContent=message();const ok=S.me.name.trim()&&S.me.area.trim();if(ok){a.href=wa(message());a.removeAttribute('aria-disabled');a.removeAttribute('role');a.removeAttribute('tabindex')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.setAttribute('role','button');a.tabIndex=0}};
+const draw=top=>{t=L[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';$('lang').textContent=t.other;const m=$('main'),y=m.scrollTop,f=document.activeElement?.id;m.innerHTML=V[view]();m.scrollTop=top?0:y;nav();link();if(!top&&f)$(f)?.focus({preventScroll:true});save()};
+const go=()=>{const h=location.hash.slice(1);view=V[h]?h:'home';if($('sheet').open)$('sheet').close();draw(true);if(toPlan&&view=='pet')$('switch').scrollIntoView();toPlan=false};
+let toPlan=false,tt;
+const toast=m=>{const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2000)};
+let cur,sz=0,n=1;
+const sheet=()=>{const p=cur;$('sheet').innerHTML=`<div class="pic">${pack(p)}<button type="button" class="x" id="x" aria-label="${t.close}">×</button></div><div class="in"><h2 id="ptitle">${esc(nm(p))}</h2>${PIC.includes(p.id)?"":`<p class="soft sm">${t.art}</p>`}<fieldset><legend>${t.size}</legend><div class="wrap">${p.sizes.map((z,i)=>chip('size',i,`<bdi>${un(z[0])}</bdi>`,i==sz)).join('')}</div></fieldset><p><b>${t.price}</b></p><div style="display:flex;gap:12px;align-items:center">${qty('sheet',n)}<button type="button" class="btn" id="add" data-act="add" style="flex:1">${t.add}</button></div><p>${t.info}</p><a class="ghost" target="_blank" rel="noopener" href="${esc(wa(t.askT(nm(p))))}">${t.ask}</a></div>`;$('sheet').setAttribute('aria-labelledby','ptitle')};
+
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-open],[data-set],[data-col],[data-q],[data-act],#lang,#x,#send');
+ if(!s){if(e.target==$('sheet'))$('sheet').close();return}
+ const d=s.dataset;
+ if(s.id=='lang'){S.lang=S.lang=='en'?'ar':'en';draw(false)}
+ else if(s.id=='x')$('sheet').close();
+ else if(s.id=='send'){if(s.hasAttribute('aria-disabled')){toast(t.need);$(S.me.name.trim()?'myarea':'myname').focus()}}
+ else if(d.open){cur=by[d.open];sz=0;n=1;sheet();$('sheet').showModal();$('sheet').scrollTop=0}
+ else if(d.col){S.col=d.col;S.type='all';S.q='';location.hash='shop'}
+ else if(d.q){if(d.q=='sheet'){n=Math.max(1,Math.min(99,n+ +d.d));sheet();document.querySelector(`#sheet [data-d="${d.d}"]`).focus()}else{const v=Math.min(99,S.cart[d.q]+ +d.d);if(v>0)S.cart[d.q]=v;else{delete S.cart[d.q];toast(t.remove)}draw(false)}}
+ else if(d.set){const v=d.v;if(d.set=='size'){sz=+v;sheet();$('c-size-'+v).focus();return}
+  if(d.set=='col'){S.col=v;S.q='';S.type='all'}else if(d.set=='type')S.type=v;else if(d.set=='kind'){S.pet.kind=v;S.pet.stage='adult'}else if(d.set=='stage')S.pet.stage=v;else if(d.set=='small')S.pet.small=v=='1';draw(false)}
+ else if(d.act=='add'){const k=cur.id+'~'+sz;S.cart[k]=Math.min(99,(S.cart[k]||0)+n);$('sheet').close();save();if(view=='basket')draw(false);else nav();toast(t.added)}
+ else if(d.act=='dog'||d.act=='cat'){if(S.pet.kind!=d.act){S.pet.kind=d.act;S.pet.stage='adult'}location.hash='pet'}
+ else if(d.act=='plan'){toPlan=true;if(view=='pet')$('switch').scrollIntoView()}
+ else if(d.act=='reset'){S.plan={start:today(),done:[]};draw(false)}
+ else if(d.act=='clear'){S.q='';draw(false)}
+ else if(d.act=='copy'){try{navigator.clipboard.writeText(message()).then(()=>toast(t.copied),()=>toast(t.failed))}catch{toast(t.failed)}}
+});
+document.addEventListener('keydown',e=>{if(e.target.id=='send'&&!e.target.href&&(e.key=='Enter'||e.key==' ')){e.preventDefault();e.target.click()}});
+document.addEventListener('input',e=>{const x=e.target;
+ if(x.id=='q'){S.q=x.value;$('res').innerHTML=results();$('types').hidden=!!S.q||S.col.endsWith('T');document.querySelectorAll('[data-set=col]').forEach(b=>b.setAttribute('aria-pressed',!S.q&&b.dataset.v==S.col))}
+ else if(x.id=='petname'){S.pet.name=x.value;$('match').textContent=t.match(x.value)}
+ else if(x.dataset.me){S.me[x.dataset.me]=x.value;link()}
+ save()});
+document.addEventListener('change',e=>{const x=e.target;if(x.dataset.day){const v=+x.dataset.day;S.plan.done=S.plan.done.filter(k=>k!=v);if(x.checked)S.plan.done.push(v);draw(false)}else if(x.id=='start'&&x.value){S.plan.start=x.value;draw(false)}});
+addEventListener('hashchange',go);
+const boot=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}load(d&&d.S);go()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+window.__check=()=>({products:P.length,skus:P.reduce((a,p)=>a+p.sizes.length,0),ids:new Set(P.map(p=>p.id)).size,wet:P.filter(p=>p.type=='wet').length,treats:P.filter(p=>p.type=='treat').length});
+}
+</script>
+</body>
+</html>
